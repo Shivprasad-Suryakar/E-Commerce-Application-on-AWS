@@ -66,48 +66,143 @@ The application follows a three-tier architecture consisting of React frontend, 
 - Track Order
 
 ---
+## 🏗️ AWS DevOps Project Architecture
 
-# Architecture
+### 🔄 CI/CD Pipeline
 
 ```text
-GitHub
-   │
-   ▼
+GitHub Repository
+       |
+       v
+Jenkins CI/CD Pipeline
+       |
+       v
+Maven Build & Unit Testing
+       |
+       v
+Docker Image Build
+       |
+       v
+Amazon ECR
+       |
+       v
+Amazon EKS Deployment
+```
 
-Jenkins Pipeline
-   │
-   ▼
+### ☁️ AWS Cloud Infrastructure
 
-Docker Build
-   │
-   ▼
+```text
+AWS Cloud
+|
+|-- Amazon VPC
+|   |
+|   |-- Public Subnets
+|   |   |
+|   |   |-- Application Load Balancer
+|   |   |-- NAT Gateway
+|   |
+|   |-- Private Subnets
+|       |
+|       |-- Amazon EKS Cluster
+|       |   |
+|       |   |-- React Frontend Pods
+|       |   |-- Spring Boot Backend Pods
+|       |
+|       |-- Amazon RDS MySQL
+|
+|-- Amazon ECR
+|   |-- Frontend Docker Image
+|   |-- Backend Docker Image
+|
+|-- Amazon EC2
+|   |-- Jenkins Server
+|
+|-- Amazon CloudWatch
+|   |-- Application Logs
+|   |-- Infrastructure Monitoring
+```
 
-Docker Registry
-   │
-   ▼
+### 🖥️ Three-Tier Application Architecture
 
-Kubernetes Cluster
+```text
+             INTERNET USERS
+                    |
+                    v
+        AWS APPLICATION LOAD BALANCER
+                    |
+                    v
+        +------------------------+
+        |   FRONTEND LAYER       |
+        |   ReactJS + Nginx      |
+        |   Kubernetes Pods      |
+        +------------------------+
+                    |
+                    v
+        +------------------------+
+        |   BACKEND LAYER        |
+        |   Java Spring Boot     |
+        |   REST APIs            |
+        |   Kubernetes Pods      |
+        +------------------------+
+                    |
+                    v
+        +------------------------+
+        |   DATABASE LAYER       |
+        |   Amazon RDS MySQL     |
+        |   Private Database     |
+        +------------------------+
+```
 
- ┌──────────────────┐
- │ React Frontend   │
- └──────────────────┘
-           │
-           ▼
- ┌──────────────────┐
- │ Spring Boot API  │
- └──────────────────┘
-           │
-           ▼
- ┌──────────────────┐
- │ MySQL Database   │
- └──────────────────┘
+### 📊 Monitoring & Logging
 
-           │
-           ▼
-           AWS
+```text
+Amazon EKS Cluster
+       |
+       |-- Prometheus
+       |      |
+       |      v
+       |   Grafana Dashboards
+       |
+       |-- Amazon CloudWatch
+              |
+              |-- Application Logs
+              |-- Container Logs
+              |-- Infrastructure Metrics
+```
+
+### 🛠️ Infrastructure Automation
+
+```text
+Terraform
+   |
+   |-- AWS VPC
+   |-- Public & Private Subnets
+   |-- IAM Roles & Policies
+   |-- Amazon EC2
+   |-- Amazon EKS
+   |-- Amazon ECR
+   |-- Amazon RDS MySQL
+   |-- Application Load Balancer
+   |-- Security Groups
 ```
 
 ---
+
+### 🚀 Complete DevOps Workflow
+
+1. **Developer** pushes application code to GitHub.
+2. **Jenkins** triggers the CI/CD pipeline.
+3. **Maven** builds and tests the Spring Boot application.
+4. **Docker** builds frontend and backend container images.
+5. **Amazon ECR** stores the container images.
+6. **Amazon EKS** deploys the application using Kubernetes.
+7. **AWS ALB** routes incoming application traffic.
+8. **Amazon RDS MySQL** stores application data.
+9. **Prometheus & Grafana** monitor application performance.
+10. **AWS CloudWatch** collects infrastructure and application logs.
+11. **Terraform** manages AWS infrastructure using Infrastructure as Code.
+
+------
 
 # CI/CD Pipeline
 
