@@ -1,728 +1,291 @@
-# 🚀 End-to-End DevOps Project on AWS Cloud
+# 🚀 E-Commerce Application on AWS
 
-## Project Title
+## Project Overview
 
-**Production-Grade Three-Tier E-Commerce Application Deployment on AWS using Terraform, Jenkins, Docker, Kubernetes (EKS), Prometheus & Grafana**
+A scalable E-Commerce Application deployed using modern DevOps practices and AWS cloud infrastructure.
 
----
-
-## 📌 Project Overview
-
-This project demonstrates a complete end-to-end DevOps implementation on AWS Cloud. The goal was to automate infrastructure provisioning, application deployment, CI/CD, monitoring, logging, scaling, and security using modern DevOps tools and best practices.
-
-The application follows a three-tier architecture:
-
-- Frontend Layer (React / Nginx)
-- Backend Layer (Spring Boot / Java)
-- Database Layer (Amazon RDS MySQL)
-
-All infrastructure is provisioned using Terraform, application deployment is automated through Jenkins CI/CD pipelines, containers are managed with Docker, and orchestration is performed using Amazon EKS.
+The application follows a three-tier architecture consisting of React frontend, Spring Boot backend, and MySQL database with complete CI/CD automation.
 
 ---
 
-# 🏗 Solution Architecture
+# 💻 Technology Stack
 
-images/aws-devops-architecture.png
+## Frontend
 
-```text
-                    Internet Users
-                            │
-                            ▼
-                  AWS Application Load Balancer
-                            │
-          ┌─────────────────┴─────────────────┐
-          │                                   │
-          ▼                                   ▼
+- ReactJS
+- HTML5
+- CSS3
+- JavaScript
 
-     Frontend Pods                      Backend Pods
-     (React/Nginx)                     (Spring Boot)
+## Backend
 
-          │                                   │
-          └─────────────────┬─────────────────┘
-                            │
-                            ▼
-
-                      Amazon RDS
-                          MySQL
-
-                            │
-                            ▼
-
-                     Prometheus
-                            │
-                            ▼
-
-                       Grafana
-
-                            │
-                            ▼
-
-                     CloudWatch Logs
-```
-
----
-
-# 🎯 Project Objectives
-
-- Automate AWS infrastructure provisioning
-- Implement Infrastructure as Code (IaC)
-- Create CI/CD pipelines
-- Containerize applications
-- Deploy applications on Kubernetes
-- Implement monitoring and alerting
-- Enable centralized logging
-- Implement security best practices
-- Configure auto-scaling and load balancing
-
----
-
-# 🧰 Technology Stack
-
-## Cloud Platform
-
-- AWS
-
-## Infrastructure as Code
-
-- Terraform
-
-## Source Code Management
-
-- Git
-- GitHub
-
-## Continuous Integration / Continuous Deployment
-
-- Jenkins
-
-## Containers
-
-- Docker
-
-## Container Orchestration
-
-- Amazon EKS
-- Kubernetes
-
-## Monitoring
-
-- Prometheus
-- Grafana
-
-## Logging
-
-- CloudWatch
-- Fluentd
+- Java 17
+- Spring Boot
+- Maven
 
 ## Database
 
-- Amazon RDS MySQL
+- MySQL
 
-## Operating System
+## DevOps
 
-- Red Hat Enterprise Linux 9
-
----
-
-# ☁ AWS Services Used
-
-| Service | Purpose |
-|----------|-----------|
-| VPC | Network Isolation |
-| EC2 | Jenkins Server |
-| EKS | Kubernetes Cluster |
-| ECR | Container Registry |
-| IAM | Access Control |
-| RDS | Database |
-| ALB | Load Balancing |
-| Route53 | DNS Management |
-| CloudWatch | Monitoring |
-| S3 | Terraform State |
-| Security Groups | Firewall Rules |
-| Auto Scaling | High Availability |
+- Git
+- GitHub
+- Jenkins
+- Docker
+- Kubernetes
+- Terraform
+- AWS
 
 ---
 
-# 📂 Project Structure
+# Features
+
+### User Module
+
+- User Registration
+- User Login
+- Profile Management
+
+### Product Module
+
+- Add Product
+- Update Product
+- Delete Product
+- View Product
+
+### Cart Module
+
+- Add to Cart
+- Remove from Cart
+- Checkout
+
+### Order Module
+
+- Place Order
+- Track Order
+
+---
+
+# Architecture
 
 ```text
-devops-ecommerce-project/
+GitHub
+   │
+   ▼
 
-├── terraform/
-│   ├── vpc.tf
-│   ├── eks.tf
-│   ├── rds.tf
-│   ├── alb.tf
-│   └── outputs.tf
-│
-├── frontend/
-│   ├── Dockerfile
-│   └── source-code
-│
-├── backend/
-│   ├── Dockerfile
-│   └── springboot-code
-│
-├── jenkins/
-│   └── Jenkinsfile
-│
-├── kubernetes/
-│   ├── frontend-deployment.yaml
-│   ├── backend-deployment.yaml
-│   ├── services.yaml
-│   ├── ingress.yaml
-│   ├── hpa.yaml
-│   └── configmap.yaml
-│
-├── monitoring/
-│   ├── prometheus.yaml
-│   └── grafana.yaml
-│
-└── README.md
+Jenkins Pipeline
+   │
+   ▼
+
+Docker Build
+   │
+   ▼
+
+Docker Registry
+   │
+   ▼
+
+Kubernetes Cluster
+
+ ┌──────────────────┐
+ │ React Frontend   │
+ └──────────────────┘
+           │
+           ▼
+ ┌──────────────────┐
+ │ Spring Boot API  │
+ └──────────────────┘
+           │
+           ▼
+ ┌──────────────────┐
+ │ MySQL Database   │
+ └──────────────────┘
+
+           │
+           ▼
+           AWS
 ```
 
 ---
 
-# Phase 1: AWS Infrastructure Provisioning
+# CI/CD Pipeline
 
-## Create Remote Backend
+## Source Code
 
 ```bash
-aws s3 mb s3://terraform-state-bucket
+git clone repository
 ```
 
----
-
-## Initialize Terraform
+## Build
 
 ```bash
-terraform init
+mvn clean package
 ```
 
----
-
-## Validate Configuration
+## Docker Build
 
 ```bash
-terraform validate
+docker build -t ecommerce-app .
 ```
 
----
-
-## Generate Execution Plan
+## Deployment
 
 ```bash
-terraform plan
+kubectl apply -f kubernetes/
 ```
 
 ---
 
-## Provision Infrastructure
+# Docker
+
+Build Image
 
 ```bash
-terraform apply -auto-approve
+docker build -t ecommerce-app .
 ```
 
----
-
-## Resources Created
-
-### Networking
-
-- VPC
-- Public Subnets
-- Private Subnets
-- Internet Gateway
-- NAT Gateway
-- Route Tables
-
-### Compute
-
-- Jenkins EC2 Instance
-- EKS Cluster
-
-### Storage
-
-- Amazon RDS
-
-### Security
-
-- IAM Roles
-- Security Groups
-
----
-
-# Phase 2: GitHub Repository Setup
-
-## Create Repository
+Run Container
 
 ```bash
-git init
-git remote add origin https://github.com/yourusername/devops-project.git
+docker run -p 8080:8080 ecommerce-app
 ```
 
 ---
 
-## Push Source Code
+# Kubernetes
+
+Deploy Application
 
 ```bash
-git add .
-git commit -m "Initial Commit"
-git push -u origin main
+kubectl apply -f deployment.yaml
 ```
 
----
-
-# Phase 3: Jenkins Installation
-
-## Install Java
-
-```bash
-sudo dnf install java-17-openjdk -y
-```
-
----
-
-## Install Jenkins
-
-```bash
-sudo wget -O /etc/yum.repos.d/jenkins.repo \
-https://pkg.jenkins.io/redhat-stable/jenkins.repo
-
-sudo rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io-2023.key
-
-sudo dnf install jenkins -y
-```
-
----
-
-## Start Jenkins
-
-```bash
-sudo systemctl enable --now jenkins
-```
-
----
-
-## Verify
-
-```bash
-systemctl status jenkins
-```
-
----
-
-# Phase 4: Dockerization
-
-## Frontend Dockerfile
-
-```dockerfile
-FROM nginx:latest
-
-COPY . /usr/share/nginx/html
-
-EXPOSE 80
-```
-
----
-
-## Build Frontend Image
-
-```bash
-docker build -t frontend:v1 .
-```
-
----
-
-## Push Frontend Image
-
-```bash
-docker tag frontend:v1 yourdockerhub/frontend:v1
-
-docker push yourdockerhub/frontend:v1
-```
-
----
-
-## Backend Dockerfile
-
-```dockerfile
-FROM openjdk:17
-
-COPY target/app.jar app.jar
-
-ENTRYPOINT ["java","-jar","app.jar"]
-```
-
----
-
-## Build Backend Image
-
-```bash
-docker build -t backend:v1 .
-```
-
----
-
-## Push Backend Image
-
-```bash
-docker push yourdockerhub/backend:v1
-```
-
----
-
-# Phase 5: Jenkins CI/CD Pipeline
-
-## Jenkinsfile
-
-```groovy
-pipeline {
-
-agent any
-
-stages {
-
-stage('Checkout') {
-steps {
-git 'https://github.com/yourusername/repository.git'
-}
-}
-
-stage('Build') {
-steps {
-sh 'mvn clean package'
-}
-}
-
-stage('Docker Build') {
-steps {
-sh 'docker build -t backend:v1 .'
-}
-}
-
-stage('Push Image') {
-steps {
-sh 'docker push backend:v1'
-}
-}
-
-stage('Deploy') {
-steps {
-sh 'kubectl apply -f kubernetes/'
-}
-}
-}
-}
-```
-
----
-
-# Phase 6: Create EKS Cluster
-
-## Create Cluster
-
-```bash
-eksctl create cluster \
---name ecommerce-cluster \
---region ap-south-1 \
---nodes 2 \
---node-type t3.medium
-```
-
----
-
-## Verify Cluster
-
-```bash
-kubectl get nodes
-```
-
----
-
-# Phase 7: Kubernetes Deployment
-
-## Frontend Deployment
-
-```yaml
-apiVersion: apps/v1
-kind: Deployment
-
-metadata:
-  name: frontend
-
-spec:
-  replicas: 3
-
-  selector:
-    matchLabels:
-      app: frontend
-
-  template:
-    metadata:
-      labels:
-        app: frontend
-
-    spec:
-      containers:
-
-      - name: frontend
-        image: yourdockerhub/frontend:v1
-
-        ports:
-        - containerPort: 80
-```
-
----
-
-## Apply Deployment
-
-```bash
-kubectl apply -f frontend-deployment.yaml
-```
-
----
-
-## Verify Pods
-
-```bash
-kubectl get pods
-```
-
----
-
-# Phase 8: Service Exposure
-
-## Create Service
-
-```yaml
-apiVersion: v1
-kind: Service
-
-metadata:
-  name: frontend-service
-
-spec:
-  type: LoadBalancer
-
-  selector:
-    app: frontend
-
-  ports:
-
-  - port: 80
-    targetPort: 80
-```
-
----
-
-## Apply Service
+Expose Service
 
 ```bash
 kubectl apply -f service.yaml
 ```
 
----
-
-## Verify
+Verify
 
 ```bash
+kubectl get pods
+
 kubectl get svc
 ```
 
 ---
 
-# Phase 9: Database Setup
+# Terraform
 
-## Create MySQL RDS
-
-Configuration:
-
-- Engine: MySQL 8.0
-- Instance Class: db.t3.micro
-- Storage: 20 GB
-- Multi AZ: Disabled
-- Public Access: Disabled
-
-Connection Example:
-
-```text
-mysql -h rds-endpoint.amazonaws.com \
--u admin \
--p
-```
-
----
-
-# Phase 10: Monitoring Setup
-
-## Add Helm Repository
+Initialize
 
 ```bash
-helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
-
-helm repo update
+terraform init
 ```
 
----
-
-## Install Prometheus
+Plan
 
 ```bash
-helm install prometheus prometheus-community/prometheus
+terraform plan
 ```
 
----
-
-## Install Grafana
+Apply
 
 ```bash
-helm install grafana grafana/grafana
+terraform apply
 ```
 
 ---
 
-## Verify
+# Security
 
-```bash
-kubectl get pods
-```
-
----
-
-# 📊 Grafana Dashboard
-
-images/grafana-dashboard.png
-
-Metrics Tracked:
-
-- CPU Usage
-- Memory Usage
-- Node Utilization
-- Pod Health
-- Network Usage
-- Application Availability
-
----
-
-# Phase 11: Logging Setup
-
-## Install Fluentd
-
-```bash
-kubectl apply -f fluentd.yaml
-```
-
----
-
-## Configure CloudWatch Agent
-
-```bash
-sudo yum install amazon-cloudwatch-agent
-```
-
----
-
-# Phase 12: Auto Scaling
-
-## Create HPA
-
-```bash
-kubectl autoscale deployment frontend \
---cpu-percent=70 \
---min=2 \
---max=10
-```
-
----
-
-## Verify HPA
-
-```bash
-kubectl get hpa
-```
-
----
-
-# 🔐 Security Implementation
-
-Implemented Security Controls:
-
-✅ IAM Roles
-
-✅ IAM Policies
+✅ IAM
 
 ✅ Security Groups
 
 ✅ Kubernetes RBAC
 
-✅ Secrets Management
+✅ Secrets
 
-✅ ConfigMaps
-
-✅ Network Policies
-
-✅ Private Subnets
-
-✅ Least Privilege Access
+✅ Infrastructure as Code
 
 ---
 
-# 📸 Screenshots To Include
+# Monitoring
 
-Create an images folder and add screenshots:
+- Prometheus
+- Grafana
+- CloudWatch
+
+---
+
+# Screenshots
 
 ```text
 images/
 
 ├── architecture.png
-├── terraform-apply.png
-├── jenkins-pipeline-success.png
-├── docker-images.png
-├── eks-nodes.png
-├── kubernetes-pods.png
-├── loadbalancer-output.png
-├── rds-instance.png
-├── prometheus-dashboard.png
-├── grafana-dashboard.png
-├── cloudwatch-logs.png
-└── application-homepage.png
+├── github.png
+├── jenkins.png
+├── docker.png
+├── kubernetes.png
+├── terraform.png
+├── homepage.png
+└── dashboard.png
 ```
 
 ---
 
-# ✅ Project Outcome
+# Key Achievements
 
-Successfully deployed a highly available, scalable, and secure three-tier e-commerce application on AWS using DevOps methodologies.
-
-Key Achievements:
-
-- Automated entire infrastructure provisioning.
-- Reduced deployment time by more than 90%.
-- Implemented full CI/CD automation.
-- Deployed containers on Kubernetes.
-- Configured centralized monitoring and logging.
-- Implemented security best practices.
-- Enabled automatic scaling and high availability.
+- Built E-Commerce APIs using Spring Boot.
+- Integrated MySQL Database.
+- Implemented CI/CD using Jenkins.
+- Containerized application using Docker.
+- Deployed application on Kubernetes.
+- Provisioned AWS infrastructure using Terraform.
+- Implemented monitoring and observability.
 
 ---
 
-# 📄 Resume Description
+# Resume Description
 
-### DevOps Engineer | AWS Cloud Project
-
-Designed and deployed a production-grade Three-Tier E-Commerce Application on AWS Cloud using Terraform, Jenkins, Docker, Kubernetes (EKS), Prometheus, Grafana, and AWS Services. Automated infrastructure provisioning and application deployment through CI/CD pipelines. Implemented monitoring, centralized logging, security controls, auto-scaling, load balancing, and Infrastructure as Code (IaC) practices to achieve a scalable and highly available architecture.
+Designed and deployed an E-Commerce Application using Java Spring Boot, ReactJS, MySQL, Docker, Jenkins, Kubernetes, Terraform, and AWS. Implemented CI/CD automation, containerization, cloud infrastructure provisioning, and application deployment using DevOps best practices.
 
 ---
 
-# 🚀 Skills Demonstrated
+# Skills Demonstrated
 
-AWS • Terraform • Jenkins • Git • GitHub • Docker • Kubernetes • Amazon EKS • Helm • Prometheus • Grafana • CloudWatch • IAM • RDS • Linux • DevOps • CI/CD • Infrastructure as Code • Monitoring • Logging • Automation
+Java
+
+Spring Boot
+
+ReactJS
+
+MySQL
+
+Docker
+
+Jenkins
+
+Kubernetes
+
+Terraform
+
+AWS
+
+Git
+
+GitHub
+
+CI/CD
+
+DevOps
 
 ---
 
-## 👨‍💻 Author
+# Author
 
-**Shivprasad Vishwanath Suryakar**
-
-DevOps Engineer | AWS | Docker | Kubernetes | Jenkins | Terraform | Linux
+Shivprasad Vishwanath Suryakar
